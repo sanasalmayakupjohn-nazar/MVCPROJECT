@@ -1,0 +1,132 @@
+﻿@model MVCPROJECT.Models.Application
+
+@{
+    ViewBag.Title = "Apply Job";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #e9ecef;
+    }
+
+    .apply-container {
+        max-width: 450px;
+        margin: 50px auto;
+        padding: 30px;
+        background-color: #f8f9fa;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+        .apply-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #007bff;
+        }
+
+        .apply-container p {
+            margin: 5px 0;
+            color: #495057;
+        }
+
+        .apply-container label {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+        }
+
+        .apply-container input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+        }
+
+        .apply-container button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .btn-apply 
+        {
+            background-color: #28a745;
+        }
+
+        .btn-applied 
+        {
+            background-color: #007bff;
+        }
+
+    .message-success 
+    {
+        margin-top: 15px;
+        color: green;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .message-warning 
+    {
+        margin-top: 15px;
+        color: #dc3545;
+        font-weight: bold;
+        text-align: center;
+    }
+</style>
+
+<div class="apply-container">
+
+    <h2>Apply Job</h2>
+
+    <p><strong>Job Title:</strong> @Model.JobTitle</p>
+    <p><strong>Company:</strong> @Model.CompanyName</p>
+    <p><strong>Location:</strong> @Model.JobLocation</p>
+
+    <hr />
+
+    @using (Html.BeginForm("Apply_Click", "Application",
+         FormMethod.Post,
+         new { enctype = "multipart/form-data" }))
+    {
+        @Html.HiddenFor(m => m.JbId)
+
+        <label>Upload Resume</label>
+
+        if (Model.alreadyApplied)
+        {
+            <input type="file" name="ResumeFile" disabled="disabled" />
+            <button type="button" class="btn-applied" disabled="disabled">
+                Already Applied
+            </button>
+        }
+        else
+        {
+            <input type="file" name="ResumeFile" />
+            <button type="submit" class="btn-apply">
+                Apply Now
+            </button>
+        }
+
+        if (!string.IsNullOrEmpty(Model.successmsg))
+        {
+            <div class="message-success">
+                @Model.successmsg
+            </div>
+        }
+        else if (!string.IsNullOrEmpty(Model.appmsg))
+        {
+            <div class="message-warning">
+                @Model.appmsg
+            </div>
+        }
+     }
+</div>

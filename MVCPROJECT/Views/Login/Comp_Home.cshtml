@@ -1,0 +1,33 @@
+﻿@model MVCPROJECT.Models.Logincls
+@{
+    ViewBag.Title = "Comp_Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="background-color:#f4f6f9; padding:40px; min-height:500px;">
+
+    <div style="background:white; padding:30px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); max-width:800px; margin:auto;">
+
+        <h2 style="color:#2c3e50; font-weight:bold;">Welcome to Company Dashboard</h2>
+        <hr />
+
+        <p style="font-size:16px; color:#555;">
+            Manage your job postings and connect with talented candidates.
+        </p>
+
+        <div style="margin-top:30px;">
+
+            <div style="padding:20px; background:#ecf0f1; border-radius:8px; margin-bottom:20px;">
+                <h4 style="margin-top:0;">Post a New Job</h4>
+                <p>Create and publish a new job opening for applicants.</p>
+
+                @Html.ActionLink("Post New Job", "Job_Insert_Pageload", "JobInsert",
+                    null,
+                    new { @class = "btn btn-primary", style = "padding:10px 20px; font-weight:bold;" })
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

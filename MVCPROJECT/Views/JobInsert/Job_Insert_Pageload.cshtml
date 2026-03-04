@@ -1,0 +1,151 @@
+﻿@model MVCPROJECT.Models.JobInsert
+@{
+    ViewBag.Title = "Job_Insert_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #eef1f5;
+    }
+
+    .job-container {
+        max-width: 700px;
+        margin: 40px auto;
+        padding: 35px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+        .job-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #007bff;
+        }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+        .form-group label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+    .submit-btn {
+        width: 100%;
+        padding: 12px;
+        background-color: #28a745;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .submit-btn:hover {
+            background-color: #218838;
+        }
+
+    .validation-error {
+        color: #dc3545;
+        font-size: 13px;
+        margin-top: 4px;
+    }
+
+    .message-display {
+        margin-top: 15px;
+        text-align: center;
+        font-weight: bold;
+        color: green;
+    }
+
+    hr {
+        margin: 25px 0;
+    }
+</style>
+
+<div class="job-container">
+
+    <h2>Post a New Job</h2>
+
+    <div>
+          @using (Html.BeginForm("Job_Insert_Click", "JobInsert", FormMethod.Post))
+                {
+                    <div class="form-group">
+                        <label>Job Title</label>
+                        @Html.TextBoxFor(m => m.JTitle)
+                        @Html.ValidationMessageFor(m => m.JTitle, "", new { @class = "validation-error" })
+                    </div>
+
+                    <div class="form-group">
+                        <label>Job Description</label>
+                        @Html.TextAreaFor(m => m.JDesc)
+                        @Html.ValidationMessageFor(m => m.JDesc, "", new { @class = "validation-error" })
+                    </div>
+
+                    <div class="form-group">
+                        <label>Skills Required</label>
+                        @Html.TextAreaFor(m => m.JSkills)
+                        @Html.ValidationMessageFor(m => m.JSkills, "", new { @class = "validation-error" })
+                    </div>
+
+                    <div class="form-group">
+                        <label>Location</label>
+                        @Html.TextBoxFor(m => m.JLocation)
+                        @Html.ValidationMessageFor(m => m.JLocation, "", new { @class = "validation-error" })
+                    </div>
+
+                    <div class="form-group">
+                        <label>Experience (Years)</label>
+                        @Html.TextBoxFor(m => m.JExperience)
+                        @Html.ValidationMessageFor(m => m.JExperience, "", new { @class = "validation-error" })
+                    </div>
+
+                    <div class="form-group">
+                        <label>Application End Date</label>
+                        @Html.TextBoxFor(m => m.JEnd_Date, new { type = "date" })
+                        @Html.ValidationMessageFor(m => m.JEnd_Date, "", new { @class = "validation-error" })
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status</label>
+                        @Html.TextBoxFor(m => m.JStatus)
+                        @Html.ValidationMessageFor(m => m.JStatus, "", new { @class = "validation-error" })
+                    </div>
+
+                    <div class="form-group">
+                        <label>Salary</label>
+                        @Html.TextBoxFor(m => m.JSalary)
+                        @Html.ValidationMessageFor(m => m.JSalary, "", new { @class = "validation-error" })
+                    </div>
+
+                    <hr />
+
+                    <button type="submit" class="submit-btn">Insert Job</button>
+
+                    <div class="message-display">
+                        @Html.DisplayFor(m => m.Jobmsg)
+                    </div>
+           }
+
+    </div>
+ </div>

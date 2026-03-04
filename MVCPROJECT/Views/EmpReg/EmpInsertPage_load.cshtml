@@ -1,0 +1,181 @@
+﻿@model MVCPROJECT.Models.EmpInsert
+@{
+    ViewBag.Title = "EmpInsertPage_load";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #eef1f5;
+    }
+
+    .emp-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 35px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+        .emp-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #007bff;
+        }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+        .form-group label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+    .radio-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 5px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 12px;
+        background-color: #28a745;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .submit-btn:hover {
+            background-color: #218838;
+        }
+
+    .validation-error {
+        color: #dc3545;
+        font-size: 13px;
+        margin-top: 4px;
+    }
+
+    .message-display {
+        margin-top: 15px;
+        text-align: center;
+        font-weight: bold;
+        color: green;
+    }
+</style>
+
+<div class="emp-container">
+
+    <h2>Employee Registration</h2>
+    <div>
+        @using (Html.BeginForm("EmpInsertPage_Click", "EmpReg", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+
+
+            <div class="form-group">
+                <label>Name</label>
+                @Html.TextBoxFor(m => m.ename)
+                @Html.ValidationMessageFor(m => m.ename, "", new { @class = "validation-error" })
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+                @Html.TextAreaFor(m => m.eaddress)
+                @Html.ValidationMessageFor(m => m.eaddress, "", new { @class = "validation-error" })
+            </div>
+
+            <div class="form-group">
+                <label>Phone</label>
+                @Html.TextBoxFor(m => m.ephone)
+                @Html.ValidationMessageFor(m => m.ephone, "", new { @class = "validation-error" })
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                @Html.TextBoxFor(m => m.eemail)
+                @Html.ValidationMessageFor(m => m.eemail, "", new { @class = "validation-error" })
+            </div>
+
+            <div class="form-group">
+                <label>Photo</label>
+                @Html.TextBox("file", "", new { type = "file" })
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <div class="radio-group">
+                    @Html.RadioButtonFor(m => m.egender, "Male") Male
+                    @Html.RadioButtonFor(m => m.egender, "Female") Female
+                    @Html.RadioButtonFor(m => m.egender, "Other") Other
+                </div>
+                @Html.ValidationMessageFor(m => m.egender, "", new { @class = "validation-error" })
+            </div>
+
+            <div class="form-group">
+                <label>Skills</label>
+                @Html.TextAreaFor(m => m.eskills)
+                @Html.ValidationMessageFor(m => m.eskills, "", new { @class = "validation-error" })
+            </div>
+
+            <div class="form-group">
+                <label>Education Details</label>
+                @Html.TextAreaFor(m => m.eedudet)
+                @Html.ValidationMessageFor(m => m.eedudet, "", new { @class = "validation-error" })
+            </div>
+
+            <div class="form-group">
+                <label>Experience</label>
+                @Html.TextBoxFor(m => m.exp)
+                @Html.ValidationMessageFor(m => m.exp, "", new { @class = "validation-error" })
+            </div>
+
+            <hr />
+
+            <div class="form-group">
+                <label>UserName</label>
+                @Html.TextBoxFor(m => m.uname)
+                @Html.ValidationMessageFor(m => m.uname, "", new { @class = "validation-error" })
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                @Html.PasswordFor(m => m.pwd)
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                @Html.PasswordFor(m => m.cpwd)
+                @Html.ValidationMessageFor(m => m.cpwd, "", new { @class = "validation-error" })
+            </div>
+
+            <button type="submit" class="submit-btn">Register Employee</button>
+
+            <div class="message-display">
+                @Html.DisplayFor(m => m.emsg)
+            </div>
+        }
+
+    </div>
+</div>
